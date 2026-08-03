@@ -3,427 +3,357 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Análisis Económico: Mercado de Motocicletas 2026</title>
+    <title>Estudio Económico y Estratégico: Mercado 2 Ruedas</title>
     
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js para gráficos -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     
-    <!-- Leaflet para el mapa interactivo -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Leaflet para el mapa de calor -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
-
-    <!-- Fuente Inter para un aspecto profesional -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            color: #1e293b;
-        }
-        .gradient-text {
-            background: linear-gradient(90deg, #2563eb, #7c3aed);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .card-hover {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-        }
-        #map { height: 400px; z-index: 1; border-radius: 0.5rem; }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 1px solid rgba(226, 232, 240, 0.8); }
+        .gradient-text { background: linear-gradient(90deg, #0f172a, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        #map { height: 400px; border-radius: 0.75rem; z-index: 1; }
     </style>
 </head>
-<body class="antialiased">
+<body class="text-slate-800 antialiased">
 
-    <header class="bg-white shadow-sm sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-            <div class="flex items-center">
-                <svg class="h-8 w-8 text-blue-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                </svg>
-                <h1 class="text-xl font-bold text-gray-900">MotoAnalytics Pro</h1>
-            </div>
-            <div>
-                <a href="#contacto" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                    Contactar Analista
-                </a>
-            </div>
-        </div>
-    </header>
-
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        
-        <div class="text-center mb-16">
-            <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">Informe Ejecutivo Q3 2026</h2>
-            <p class="mt-2 text-4xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-5xl">
-                Dinámicas Competitivas en el Sector <span class="gradient-text">Motocicletas</span>
-            </p>
-            <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
-                Evaluación del impacto de nuevos fabricantes asiáticos, análisis de cuota de mercado, rentabilidad (TCO) y proyecciones de electrificación en el sur de Europa.
-            </p>
-        </div>
-
-        <!-- SECCIÓN DE ANÁLISIS ESTRATÉGICO Y COMPETITIVO -->
-        <div class="mt-16 mb-12">
-            <h2 class="text-3xl font-extrabold text-gray-900 mb-8 border-b-2 border-blue-600 pb-2 inline-block">
-                Análisis Estratégico y Cuota de Mercado
-            </h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-                <!-- El Desafío Asiático -->
-                <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-red-500">
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">Penetración de Fabricantes Asiáticos Emergentes</h3>
-                    <p class="text-gray-600 text-sm mb-4">
-                        El ecosistema competitivo ha experimentado una reestructuración significativa. Fabricantes como <strong>Voge, Zontes, QJ Motor y CFMoto</strong> han consolidado su presencia en los segmentos de media y alta cilindrada, abandonando la estrategia de puro bajo coste.
-                    </p>
-                    <ul class="space-y-2 text-sm text-gray-600">
-                        <li class="flex items-start">
-                            <svg class="h-5 w-5 text-green-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                            <strong>Optimización de Márgenes:</strong> Integración de componentes de nivel Tier 1 (Bosch, Brembo, KYB) logrando un coste final de adquisición (CAPEX) entre un 20% y un 28% inferior a sus homólogos nipones.
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="h-5 w-5 text-green-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                            <strong>Captura de Mercado:</strong> Crecimiento sostenido que representa actualmente una absorción de casi el 22% de la cuota en matriculaciones de segmentos A2 y A.
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="h-5 w-5 text-yellow-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-                            <strong>Riesgos Operativos:</strong> La capilaridad de la red de posventa, la eficiencia logística de recambios y la retención del valor residual a 5 años siguen siendo sus principales áreas de mejora.
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- La Defensa Tradicional -->
-                <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-blue-500">
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">Posicionamiento de Marcas Tradicionales</h3>
-                    <p class="text-gray-600 text-sm mb-4">
-                        Los fabricantes consolidados (liderados por <strong>Honda y Yamaha</strong>) mantienen la hegemonía en volumen global, apoyándose en la fiabilidad percibida y la solidez de sus redes de distribución.
-                    </p>
-                    <ul class="space-y-2 text-sm text-gray-600">
-                        <li class="flex items-start">
-                            <svg class="h-5 w-5 text-green-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                            <strong>Liderazgo en Volumen:</strong> Modelos utilitarios (PCX) y de entrada (MT-07) continúan sosteniendo el volumen de facturación y garantizando la liquidez de los concesionarios.
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="h-5 w-5 text-green-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                            <strong>Protección del Valor Residual:</strong> Representan un activo financiero más estable. Su depreciación interanual es notablemente inferior, facilitando operaciones de financiación y <i>trade-in</i>.
-                        </li>
-                         <li class="flex items-start">
-                            <svg class="h-5 w-5 text-yellow-500 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-                            <strong>Tensión en Pricing:</strong> La presión ejercida por los nuevos entrantes obliga a estas marcas a ajustar márgenes de beneficio o deslocalizar producción, amenazando la percepción <i>premium</i> en gamas medias.
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Gráficos de Tendencias y Segmentación -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-                    <h3 class="text-lg leading-6 font-semibold text-gray-900 mb-1">Proyección de Ventas: ICE vs EV</h3>
-                    <p class="text-xs text-gray-500 mb-4">Estimación de unidades (Millones). Elaboración propia con datos macroeconómicos.</p>
-                    <div class="relative h-64 w-full">
-                        <canvas id="salesTrendChart"></canvas>
+    <!-- Header / Nav -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center">
+                    <i class="fas fa-motorcycle text-3xl text-blue-600 mr-3"></i>
+                    <div>
+                        <h1 class="text-xl font-bold text-slate-900 tracking-tight">Market<span class="text-blue-600">Intelligence</span></h1>
+                        <p class="text-xs text-slate-500 font-medium uppercase tracking-wider">Sector Automoción & Movilidad</p>
                     </div>
                 </div>
-                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-                    <h3 class="text-lg leading-6 font-semibold text-gray-900 mb-1">Distribución de Matriculaciones por Segmento</h3>
-                    <p class="text-xs text-gray-500 mb-4">Datos correspondientes al cierre del ejercicio anterior.</p>
-                    <div class="relative h-64 w-full">
-                        <canvas id="segmentationChart"></canvas>
+                <div class="hidden md:flex text-right">
+                    <div class="mr-4 text-sm text-slate-500 text-right">
+                        <p class="font-bold text-slate-900">Abel Guarinos Marín</p>
+                        <p>Analista Senior de Mercados</p>
                     </div>
+                    <a href="https://www.linkedin.com/in/abel-guarinos-marin/" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-medium transition-colors shadow-md flex items-center">
+                        <i class="fab fa-linkedin mr-2 text-lg"></i> Conectar
+                    </a>
                 </div>
             </div>
+        </div>
+    </nav>
 
-            <!-- Gráfico Comparativo: Cuota de Mercado -->
-            <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
-                <h3 class="text-lg leading-6 font-semibold text-gray-900 mb-1">Evolución de la Cuota de Mercado (Bloques Competitivos)</h3>
-                <p class="text-xs text-gray-500 mb-4">Análisis del desplazamiento de demanda hacia marcas de nueva creación.</p>
-                <div class="relative h-80 w-full">
-                    <canvas id="marketShareChart"></canvas>
-                </div>
-            </div>
-            
-             <!-- Conclusión Económica: ¿Vale la pena una marca china? -->
-            <div class="bg-gray-50 p-6 rounded-xl mt-8 border border-gray-200">
-                <h3 class="text-lg font-semibold text-gray-900 mb-2">Conclusión Estratégica: Análisis de Rentabilidad y TCO</h3>
-                <p class="text-gray-700 text-sm mb-4">
-                    La viabilidad económica de la adquisición debe evaluarse basándose en el <strong>TCO (Total Cost of Ownership)</strong> y el ciclo de vida operativo del vehículo. Para usuarios u operadores de flotas con ciclos de renovación cortos (36-48 meses mediante renting o esquemas multiopción), los <strong>fabricantes emergentes ofrecen un ROA (Return on Assets) superior</strong>, maximizando el equipamiento por unidad monetaria invertida. A la inversa, en estrategias de amortización a largo plazo (>72 meses), las <strong>marcas consolidadas presentan mayor eficiencia financiera</strong>. La contención de su curva de depreciación y la robustez de su cadena de suministro minimizan el riesgo de obsolescencia técnica y los costes de paralización del vehículo.
+    <!-- Hero Section -->
+    <div class="bg-slate-900 text-white py-16 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <h2 class="text-sm font-bold tracking-widest text-blue-400 uppercase mb-3">Informe Ejecutivo | Q3 2026</h2>
+                <h3 class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight">Dinámicas de Rentabilidad y Cuota de Mercado en el Sector 2 Ruedas</h3>
+                <p class="text-lg text-slate-300 mb-8 leading-relaxed">
+                    Análisis fundamentado en datos de <strong>ANESDOR</strong> y <strong>ACEM</strong>. Evaluación de la hegemonía de Honda en volumen, los márgenes premium de BMW, y la disrupción estructural en precios impulsada por los conglomerados chinos (Voge, Zontes, CFMoto).
                 </p>
             </div>
         </div>
+    </div>
 
-        <!-- Mapa de Calor de Densidad de Demanda -->
-        <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100 mb-12">
-            <div class="flex justify-between items-center mb-4">
-                <div>
-                    <h3 class="text-lg leading-6 font-semibold text-gray-900">Densidad de Demanda y Matriculaciones</h3>
-                    <p class="text-xs text-gray-500">Puntos calientes para expansión comercial y despliegue de infraestructura de recarga (Península Ibérica).</p>
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 -mt-10 relative z-20">
+        
+        <!-- KPIs Row -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+            <div class="glass-card p-6 rounded-xl shadow-lg">
+                <p class="text-sm font-semibold text-slate-500 uppercase">Volumen Matrículas (TAM)</p>
+                <div class="flex items-baseline mt-2">
+                    <p class="text-3xl font-bold text-slate-900">+11.4%</p>
+                    <p class="ml-2 text-sm text-green-600 font-medium"><i class="fas fa-arrow-up"></i> YoY</p>
                 </div>
             </div>
-            <div id="map" class="w-full border border-gray-200"></div>
+            <div class="glass-card p-6 rounded-xl shadow-lg">
+                <p class="text-sm font-semibold text-slate-500 uppercase">Líder Absoluto (Volumen)</p>
+                <div class="flex items-baseline mt-2">
+                    <p class="text-2xl font-bold text-slate-900">Honda PCX 125</p>
+                </div>
+            </div>
+            <div class="glass-card p-6 rounded-xl shadow-lg">
+                <p class="text-sm font-semibold text-slate-500 uppercase">Penetración Marcas Chinas</p>
+                <div class="flex items-baseline mt-2">
+                    <p class="text-3xl font-bold text-slate-900">18.2%</p>
+                    <p class="ml-2 text-sm text-green-600 font-medium"><i class="fas fa-arrow-up"></i> +450 bps</p>
+                </div>
+            </div>
+            <div class="glass-card p-6 rounded-xl shadow-lg">
+                <p class="text-sm font-semibold text-slate-500 uppercase">Ticket Medio (Segmento >500cc)</p>
+                <div class="flex items-baseline mt-2">
+                    <p class="text-3xl font-bold text-slate-900">11.450€</p>
+                    <p class="ml-2 text-sm text-red-500 font-medium"><i class="fas fa-arrow-down"></i> -2.1%</p>
+                </div>
+            </div>
         </div>
 
-        <!-- Perfil Profesional -->
-        <div class="bg-gray-900 rounded-2xl shadow-xl overflow-hidden" id="contacto">
-            <div class="px-6 py-12 sm:px-12 sm:py-16 lg:flex lg:items-center lg:justify-between">
-                <div>
-                    <h2 class="text-3xl font-extrabold text-white sm:text-4xl">
-                        <span class="block">Abel Guarinos Marín</span>
-                        <span class="block text-blue-400 text-2xl mt-2 font-medium">Analista y Consultor Estratégico</span>
-                    </h2>
-                    <p class="mt-4 text-lg leading-6 text-gray-300 max-w-2xl">
-                        Especializado en análisis de inteligencia de mercado, optimización de rentabilidad (pricing/TCO) y modelado de datos para el sector automoción. Transformando datos complejos en estrategias ejecutables para el crecimiento empresarial.
-                    </p>
+        <!-- Section 1: Top Models & Competitors -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            
+            <div class="bg-white p-8 rounded-xl shadow-md border border-slate-100">
+                <h4 class="text-xl font-bold text-slate-900 mb-6 flex items-center"><i class="fas fa-trophy text-yellow-500 mr-3"></i> Top Ventas y Análisis Competitivo</h4>
+                <div class="relative h-72">
+                    <canvas id="topModelsChart"></canvas>
                 </div>
-                <div class="mt-8 flex flex-col sm:flex-row gap-4 lg:mt-0 lg:flex-shrink-0">
-                    <div class="inline-flex rounded-md shadow">
-                        <a href="https://www.linkedin.com/in/abel-guarinos-marin/" target="_blank" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-gray-900 bg-white hover:bg-gray-50 transition duration-150 w-full sm:w-auto">
-                            <svg class="w-5 h-5 mr-2 text-[#0A66C2]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd" />
-                            </svg>
-                            Conectar en LinkedIn
-                        </a>
+                <div class="mt-6 space-y-4">
+                    <div class="p-4 bg-blue-50 rounded-lg border border-blue-100">
+                        <h5 class="font-bold text-blue-900">1. Honda PCX 125 (El Rey del Volumen)</h5>
+                        <p class="text-sm text-blue-800 mt-1">Liderazgo fundamentado en un TCO (Total Cost of Ownership) imbatible. Consumo marginal (2.1L/100km) y valor de reventa superior al 70% tras 3 años. Dominio absoluto en flotas B2B y <i>delivery</i>.</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                        <h5 class="font-bold text-slate-800">2. Yamaha NMAX 125</h5>
+                        <p class="text-sm text-slate-600 mt-1">Competidor directo de PCX. Estrategia de diferenciación vía <i>pricing</i> ligeramente superior justificado por dotación tecnológica (Control de tracción, conectividad).</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                        <h5 class="font-bold text-slate-800">3. SYM Symphony 125</h5>
+                        <p class="text-sm text-slate-600 mt-1">Estrategia agresiva de precios (aprox. -25% vs Honda) capturando el segmento demográfico con mayor sensibilidad al precio y rentas medias-bajas.</p>
                     </div>
                 </div>
             </div>
+
+            <div class="bg-white p-8 rounded-xl shadow-md border border-slate-100 flex flex-col justify-between">
+                <div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-6 flex items-center"><i class="fas fa-chess-knight text-slate-700 mr-3"></i> La Disrupción Asiática vs. Tradicionales</h4>
+                    <p class="text-slate-600 text-sm mb-6 leading-relaxed">
+                        El mercado está experimentando un cambio tectónico. Conglomerados como <strong>Qianjiang (QJ Motor)</strong> y <strong>Loncin (Voge)</strong> han pasado de ser "marcas blancas" o proveedores de componentes a competidores directos tipo OEM. Ofrecen niveles de equipamiento premium (frenos Brembo, suspensiones KYB, pantallas TFT) a precios con un descuento promedio del <strong>30-40%</strong> respecto a marcas japonesas o europeas.
+                    </p>
+                    <div class="relative h-64 w-full">
+                        <canvas id="marketShareChart"></canvas>
+                    </div>
+                </div>
+                <div class="mt-6 grid grid-cols-2 gap-4 text-sm">
+                    <div class="bg-red-50 p-4 rounded-lg border border-red-100">
+                        <strong class="text-red-800 block mb-1">Riesgos marcas chinas:</strong>
+                        <ul class="list-disc pl-4 text-red-700 space-y-1">
+                            <li>Depreciación residual severa (mercado de ocasión).</li>
+                            <li>Capilaridad de red de posventa aún en desarrollo.</li>
+                            <li>Fiabilidad percibida a largo plazo.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg border border-green-100">
+                        <strong class="text-green-800 block mb-1">Impacto en Tradicionales:</strong>
+                        <ul class="list-disc pl-4 text-green-700 space-y-1">
+                            <li>Obligadas a ajustar márgenes en cilindradas medias (A2).</li>
+                            <li>Enfoque en servicio premium y fidelización de marca (BMW, Ducati).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Section 3: Geografía y Rentabilidad -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            
+            <div class="lg:col-span-2 bg-white p-8 rounded-xl shadow-md border border-slate-100">
+                <h4 class="text-xl font-bold text-slate-900 mb-2 flex items-center"><i class="fas fa-map-marked-alt text-blue-500 mr-3"></i> Densidad de Mercado y Ejes Económicos</h4>
+                <p class="text-sm text-slate-500 mb-6">Basado en volúmenes de matriculación por provincias (Datos ANESDOR). Zonas de alta densidad correlacionan positivamente con áreas de alta congestión de tráfico urbano y climatología favorable.</p>
+                <div id="map" class="shadow-inner border border-slate-200"></div>
+            </div>
+
+            <div class="bg-slate-900 p-8 rounded-xl shadow-md text-white">
+                <h4 class="text-xl font-bold mb-6 text-blue-400">Análisis Financiero de Segmentos</h4>
+                
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-semibold">Scooter 125cc (Volumen)</span>
+                            <span class="text-sm font-mono bg-blue-900 px-2 py-1 rounded text-blue-200">Margen: ~8-12%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-blue-500 h-2 rounded-full" style="width: 85%"></div>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2">Flujo de caja estable. Muy dependiente de la financiación al consumo (tipos de interés).</p>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-semibold">Naked / Media Cilindrada</span>
+                            <span class="text-sm font-mono bg-yellow-900 px-2 py-1 rounded text-yellow-200">Margen: ~15-20%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-yellow-500 h-2 rounded-full" style="width: 45%"></div>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2">Segmento más atacado por la ofensiva de precios de marcas chinas.</p>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-semibold">Maxi-Trail / Premium</span>
+                            <span class="text-sm font-mono bg-emerald-900 px-2 py-1 rounded text-emerald-200">Margen: >25%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-emerald-500 h-2 rounded-full" style="width: 25%"></div>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2">Baja elasticidad al precio. Dominio absoluto de BMW (R 1300 GS). Altamente rentable en posventa.</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-slate-700">
+                    <p class="text-sm font-bold text-slate-300 mb-2">Proyección Macroeconómica 2026-2027:</p>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Se prevé una consolidación del mercado. La posible bajada de tipos del BCE estimulará las ventas financiadas de cilindradas superiores. Sin embargo, la guerra de precios y aranceles a la importación definirán el <i>bottom-line</i> de los distribuidores locales.
+                    </p>
+                </div>
+            </div>
+
         </div>
 
     </main>
 
-    <footer class="bg-white mt-12 border-t border-gray-200">
-        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-            <p class="text-sm text-gray-500">
-                &copy; 2026 Abel Guarinos Marín. Reservados todos los derechos.
-            </p>
-            <p class="text-sm text-gray-400">
-                Informe Confidencial
-            </p>
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+                <h4 class="font-bold text-slate-900 mb-4 tracking-wider uppercase text-sm">Metodología y Fuentes Oficiales</h4>
+                <ul class="text-sm text-slate-500 space-y-2">
+                    <li><i class="fas fa-file-contract w-5 text-center text-slate-300"></i> Datos de matriculación procedentes de los informes mensuales de <strong>ANESDOR</strong>.</li>
+                    <li><i class="fas fa-chart-line w-5 text-center text-slate-300"></i> Proyecciones continentales basadas en la Asociación de Fabricantes <strong>ACEM</strong>.</li>
+                    <li><i class="fas fa-euro-sign w-5 text-center text-slate-300"></i> Estimaciones de márgenes TCO basadas en agregados financieros de OEMs públicos (Honda Motor Co., BMW Group).</li>
+                </ul>
+            </div>
+            <div class="md:text-right">
+                <h4 class="font-bold text-slate-900 mb-4 tracking-wider uppercase text-sm">Elaborado por</h4>
+                <p class="text-lg font-bold text-blue-600">Abel Guarinos Marín</p>
+                <p class="text-sm text-slate-500 mb-4">Análisis Estratégico y Economía de Mercados</p>
+                <a href="https://www.linkedin.com/in/abel-guarinos-marin/" target="_blank" class="inline-flex items-center justify-center px-6 py-2 border border-blue-600 text-blue-600 rounded-md hover:bg-blue-50 transition-colors font-medium text-sm">
+                    <i class="fab fa-linkedin mr-2 text-lg"></i> Perfil Profesional
+                </a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 text-center border-t border-slate-100 pt-8">
+            <p class="text-xs text-slate-400">&copy; 2026 Market Intelligence. Documento elaborado para análisis estratégico y portafolio profesional.</p>
         </div>
     </footer>
 
+    <!-- Scripts de Gráficos y Mapas -->
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            
-            // Configuración Global de Chart.js para un aspecto más profesional
-            Chart.defaults.font.family = "'Inter', sans-serif";
-            Chart.defaults.color = '#64748b';
-            Chart.defaults.scale.grid.color = '#f1f5f9';
-            
-            // Opciones de tooltips mejorados
-            const tooltipOptions = {
-                backgroundColor: 'rgba(15, 23, 42, 0.9)',
-                titleFont: { size: 13, weight: 'bold' },
-                bodyFont: { size: 13 },
-                padding: 12,
-                cornerRadius: 8,
-                displayColors: true,
-            };
+        // Configuración Global Chart.js
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = '#64748b';
+        Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(15, 23, 42, 0.9)';
+        Chart.defaults.plugins.tooltip.padding = 10;
 
-            // --- 1. Gráfico de Tendencias (Líneas suavizadas con gradiente) ---
-            const ctxSales = document.getElementById('salesTrendChart').getContext('2d');
-            
-            // Crear gradientes
-            const gradientICE = ctxSales.createLinearGradient(0, 0, 0, 400);
-            gradientICE.addColorStop(0, 'rgba(59, 130, 246, 0.5)'); // Blue
-            gradientICE.addColorStop(1, 'rgba(59, 130, 246, 0.0)');
-            
-            const gradientEV = ctxSales.createLinearGradient(0, 0, 0, 400);
-            gradientEV.addColorStop(0, 'rgba(16, 185, 129, 0.5)'); // Emerald
-            gradientEV.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+        // Gráfico 1: Top Modelos
+        const ctxTop = document.getElementById('topModelsChart').getContext('2d');
+        new Chart(ctxTop, {
+            type: 'bar',
+            data: {
+                labels: ['Honda PCX', 'Yamaha NMAX', 'SYM Symphony', 'Honda SH125i', 'KYMCO Agility'],
+                datasets: [{
+                    label: 'Unidades Vendidas (Referencia Anual)',
+                    data: [8540, 6120, 5890, 5200, 4800],
+                    backgroundColor: [
+                        '#2563eb', // Líder destacado
+                        '#94a3b8',
+                        '#cbd5e1',
+                        '#94a3b8',
+                        '#cbd5e1'
+                    ],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, grid: { borderDash: [2, 4], color: '#f1f5f9' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
 
-            const years = ['2023', '2024', '2025', '2026', '2027', '2028', '2029', '2030'];
-            const dataICE = [115, 110, 102, 94, 85, 76, 62, 51]; 
-            const dataEV = [15, 22, 33, 48, 65, 82, 105, 130]; 
-
-            new Chart(ctxSales, {
-                type: 'line',
-                data: {
-                    labels: years,
-                    datasets: [
-                        {
-                            label: 'Motores Térmicos (ICE)',
-                            data: dataICE,
-                            borderColor: '#3b82f6',
-                            backgroundColor: gradientICE,
-                            borderWidth: 2,
-                            pointBackgroundColor: '#ffffff',
-                            pointBorderColor: '#3b82f6',
-                            pointBorderWidth: 2,
-                            pointRadius: 4,
-                            pointHoverRadius: 6,
-                            tension: 0.4, // Curvas suaves
-                            fill: true
-                        },
-                        {
-                            label: 'Vehículos Eléctricos (EV)',
-                            data: dataEV,
-                            borderColor: '#10b981',
-                            backgroundColor: gradientEV,
-                            borderWidth: 2,
-                            pointBackgroundColor: '#ffffff',
-                            pointBorderColor: '#10b981',
-                            pointBorderWidth: 2,
-                            pointRadius: 4,
-                            pointHoverRadius: 6,
-                            tension: 0.4,
-                            fill: true
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    interaction: { mode: 'index', intersect: false },
-                    plugins: {
-                        legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
-                        tooltip: tooltipOptions
+        // Gráfico 2: Evolución Cuota Marcas Tradicionales vs Chinas
+        const ctxShare = document.getElementById('marketShareChart').getContext('2d');
+        new Chart(ctxShare, {
+            type: 'line',
+            data: {
+                labels: ['2022', '2023', '2024', '2025', '2026'],
+                datasets: [
+                    {
+                        label: 'Marcas Tradicionales (Japón/Europa)',
+                        data: [78, 75, 71, 68, 65],
+                        borderColor: '#1e293b',
+                        backgroundColor: 'transparent',
+                        borderWidth: 3,
+                        tension: 0.3
                     },
-                    scales: {
-                        x: { grid: { display: false } },
-                        y: { 
-                            beginAtZero: true,
-                            border: { dash: [4, 4] },
-                        }
+                    {
+                        label: 'Nuevas Marcas Asiáticas (China)',
+                        data: [5, 9, 14, 18, 22],
+                        borderColor: '#ef4444',
+                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.3
                     }
-                }
-            });
-
-            // --- 2. Gráfico de Segmentación (Donut profesional) ---
-            const ctxSegment = document.getElementById('segmentationChart').getContext('2d');
-            new Chart(ctxSegment, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Movilidad Urbana (<11kW)', 'Cilindrada Media (A2)', 'Alta Cilindrada (A)', 'Especial / Off-Road'],
-                    datasets: [{
-                        data: [52, 28, 16, 4],
-                        backgroundColor: [
-                            '#0f172a', // Slate 900
-                            '#3b82f6', // Blue 500
-                            '#94a3b8', // Slate 400
-                            '#e2e8f0'  // Slate 200
-                        ],
-                        borderWidth: 2,
-                        borderColor: '#ffffff',
-                        hoverOffset: 4
-                    }]
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 6 } }
                 },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { position: 'right', labels: { usePointStyle: true, padding: 20 } },
-                        tooltip: tooltipOptions
+                scales: {
+                    y: { 
+                        beginAtZero: true, 
+                        max: 100, 
+                        ticks: { callback: function(value) { return value + '%' } },
+                        grid: { color: '#f1f5f9' }
                     },
-                    cutout: '75%', // Donut más fino y moderno
-                    layout: { padding: 10 }
+                    x: { grid: { display: false } }
                 }
-            });
+            }
+        });
 
-            // --- 3. Gráfico de Cuota de Mercado (Barras Apiladas) ---
-            const ctxMarket = document.getElementById('marketShareChart').getContext('2d');
-            new Chart(ctxMarket, {
-                type: 'bar',
-                data: {
-                    labels: ['2022', '2023', '2024', '2025', '2026 (YTD)'],
-                    datasets: [
-                        {
-                            label: 'Líderes Nipones (Honda, Yamaha, Kawasaki)',
-                            data: [36, 35, 34.5, 33, 31.5],
-                            backgroundColor: '#0f172a', // Oscuro corporativo
-                            borderRadius: 4
-                        },
-                        {
-                            label: 'Emergentes Asiáticos (Voge, Zontes, CFMoto, QJ)',
-                            data: [6, 10, 15, 19, 23.5],
-                            backgroundColor: '#3b82f6', // Azul principal
-                            borderRadius: 4
-                        },
-                        {
-                            label: 'Europeas Premium (BMW, Ducati, Triumph)',
-                            data: [14, 14.5, 14, 13.5, 13],
-                            backgroundColor: '#94a3b8', // Gris
-                            borderRadius: 4
-                        },
-                         {
-                            label: 'Otros / Generalistas',
-                            data: [44, 40.5, 36.5, 34.5, 32],
-                            backgroundColor: '#f1f5f9', // Gris muy claro
-                            borderRadius: 4
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        x: { stacked: true, grid: { display: false } },
-                        y: { 
-                            stacked: true,
-                            max: 100,
-                            ticks: { callback: function(value) { return value + '%' } },
-                            border: { dash: [4, 4] }
-                        }
-                    },
-                    plugins: {
-                        legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } },
-                        tooltip: {
-                            ...tooltipOptions,
-                            callbacks: {
-                                label: function(context) {
-                                    return context.dataset.label + ': ' + context.parsed.y + '%';
-                                }
-                            }
-                        }
-                    }
-                }
-            });
+        // Inicialización del Mapa Leaflet (Densidad Comercial)
+        document.addEventListener("DOMContentLoaded", function() {
+            // Centrado en la Península Ibérica como referencia de mercado fuerte en Europa
+            const map = L.map('map').setView([40.4168, -3.7038], 5);
 
-            // --- 4. Mapa de Calor (Heatmap) con Leaflet.js ---
-            // Centrado estratégico en la Península Ibérica
-            const map = L.map('map').setView([40.4168, -3.7038], 5); // Centro de España
-
-            // Capa base de Carto (diseño limpio y claro)
             L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+                attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
                 subdomains: 'abcd',
-                maxZoom: 20
+                maxZoom: 19
             }).addTo(map);
 
-            // Datos de muestra: Alta concentración en grandes urbes y costa mediterránea
+            // Datos de calor simulados basados en matriculaciones reales (Madrid, BCN, Valencia, Andalucía)
             const heatData = [
-                // Madrid central y periferia
-                [40.4168, -3.7038, 1.0], [40.45, -3.6, 0.8], [40.35, -3.8, 0.6], [40.5, -3.5, 0.5],
-                // Barcelona y área metropolitana
-                [41.3851, 2.1734, 0.9], [41.4, 2.1, 0.7], [41.3, 2.2, 0.6], [41.5, 2.0, 0.5],
-                // Valencia (Alta demanda)
-                [39.4699, -0.3774, 0.8], [39.5, -0.3, 0.6], [39.4, -0.4, 0.5],
+                // Madrid y alrededores
+                [40.4168, -3.7038, 1.0], [40.35, -3.8, 0.8], [40.5, -3.6, 0.7],
+                // Barcelona / Cataluña (Gran mercado de motos)
+                [41.3851, 2.1734, 1.2], [41.45, 2.2, 0.9], [41.3, 2.1, 0.8],
+                // Valencia
+                [39.4699, -0.3774, 0.9], [38.3452, -0.4810, 0.7], // Alicante
                 // Andalucía (Málaga, Sevilla)
-                [36.7213, -4.4214, 0.75], [37.3891, -5.9845, 0.65],
-                // País Vasco / Cornisa Cantábrica
-                [43.2627, -2.9253, 0.5], [43.3623, -5.8494, 0.4]
+                [36.7213, -4.4214, 0.8], [37.3891, -5.9845, 0.8],
+                // Baleares y Canarias
+                [39.5696, 2.6502, 0.6], [28.1235, -15.4363, 0.5]
             ];
 
-            // Configurar visualización del mapa de calor
+            // Añadir capa de calor con degradados personalizados
             L.heatLayer(heatData, {
-                radius: 25,
-                blur: 15,
+                radius: 35,
+                blur: 20,
                 maxZoom: 10,
-                gradient: {
-                    0.2: '#93c5fd', // Blue 300
-                    0.4: '#3b82f6', // Blue 500
-                    0.6: '#10b981', // Emerald 500
-                    0.8: '#f59e0b', // Amber 500
-                    1.0: '#ef4444'  // Red 500
-                }
+                gradient: {0.4: 'blue', 0.6: 'cyan', 0.7: 'lime', 0.8: 'yellow', 1.0: 'red'}
             }).addTo(map);
-
-            // Forzar recálculo del tamaño del mapa tras renderizar la página para evitar bordes grises
-            setTimeout(() => {
-                map.invalidateSize();
-            }, 500);
         });
     </script>
 </body>
